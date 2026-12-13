@@ -45,8 +45,8 @@ body{
 }
 .brand__name{display:block;font-size:clamp(24px,3vw,44px);letter-spacing:.62em;margin-right:-.62em;
   line-height:1;text-transform:uppercase;color:var(--anthracite)}
-.brand__rule{display:block;width:1px;height:clamp(18px,2.4vh,28px);background:var(--anthracite);
-  transform-origin:top;animation:grow 1.6s var(--ease) 1.2s both}
+.brand__rule{display:block;width:clamp(28px,3vw,44px);height:1px;margin-top:clamp(14px,2vh,22px);background:var(--anthracite);
+  transform-origin:center;animation:grow 1.6s var(--ease) 1.2s both}
 .brand__motto{
   margin-top:clamp(10px,1.4vh,16px);
   font-family:"Jost","Helvetica Neue",Arial,sans-serif;font-weight:300;
@@ -84,7 +84,7 @@ body{
 @keyframes reveal{from{opacity:0;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 @media (max-width:900px),(max-aspect-ratio:3/2){
   .hero{display:flex;flex-direction:column;min-height:100svh;background:var(--cream)}
