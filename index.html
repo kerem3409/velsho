@@ -178,6 +178,14 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
   .unit { padding-inline: 9px; }
   .lab { letter-spacing: 0.12em; }
 }
+
+.launch-signup { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.launch-signup h2 { margin-bottom: 10px; font-size: clamp(25px, 2.4vw, 34px); font-weight: 400; line-height: 1.12; }
+.launch-signup form { margin-top: 16px; }
+.launch-email-label { display: block; margin-bottom: 8px; font: 400 14px var(--body); }
+.launch-consent { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; font: 400 13px/1.45 var(--body); }
+.launch-consent input { flex: none; margin-top: 2px; accent-color: var(--bone); }
+.message .launch-note { margin-top: 10px; font: 400 12px/1.45 var(--body); color: var(--mist); }
 </style>
 </head>
 <body>
@@ -215,6 +223,25 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
         </div>
         </div>
       </div>
+      <section class="launch-signup" aria-labelledby="launch-signup-title">
+        <h2 id="launch-signup-title">İlk siparişine %20 indirim</h2>
+        <p>Lansman listesine katıl. İlk koleksiyonumuz 1 Şubat 2027’de satışa açıldığında indirim kodunu e-postana gönderelim.</p>
+        <form action="https://24abf093.sibforms.com/serve/MUIFAJZhJLlwGuT2k5En25hlodHljr74QuMgTUPDoYMBg5wuAK__Ttup1jUa2S8bT9hVl1tkRwxb7hKW4gXKxRNotFjdi913qgNHmacQa8lGPy4eN27FpYeu7vvcPVF8zSu_OIktePNk7OcRHnc5sZeV9GLl-lIAV4uXAYW3a2Jq3GfRXvP7a-uiInUqfD5sGnaOvwjEQ7YQy_bOow==" method="post">
+          <label class="launch-email-label" for="launch-email">E-posta adresin</label>
+          <div class="field">
+            <input id="launch-email" name="EMAIL" type="email" autocomplete="email" required>
+            <button type="submit">Lansman listesine katıl</button>
+          </div>
+          <label class="launch-consent">
+            <input type="checkbox" name="OPT_IN" value="1" required>
+            <span>VELSHO’nun ilk koleksiyon duyurusunu ve %20 indirim kodunu e-posta ile almak istiyorum.</span>
+          </label>
+          <p class="launch-note">E-posta adresin, kayıt ve gönderim için Brevo üzerinden işlenir. Kaydını e-postana gelen bağlantıyla doğrulayabilirsin.</p>
+          <input type="text" name="email_address_check" value="" hidden tabindex="-1" autocomplete="off">
+          <input type="hidden" name="locale" value="en">
+          <input type="hidden" name="html_type" value="simple">
+        </form>
+      </section>
     </div>
 
     <footer>
