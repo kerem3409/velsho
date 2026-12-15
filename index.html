@@ -52,6 +52,7 @@
   --moss: #3E4B3B;
   --bone: #EDEAE2;
   --mist: #B9B8A6;
+  --copy: #D9D5C6;
   --line: #6F7B67;
   --sand: #CFC6B0;
   --display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
@@ -94,13 +95,13 @@ body { background: var(--olive); color: var(--bone); font-family: var(--display)
   font-family: var(--body); font-weight: 300; font-size: 0.66em; line-height: 1; color: var(--mist);
 }
 .tagline::before { content: ""; width: 64px; height: 1px; background: var(--bone); }
-.tagline > span { white-space: nowrap; letter-spacing: 0.69em; margin-right: -0.69em; }
+.tagline > span { white-space: nowrap; letter-spacing: 0.42em; margin-right: -0.42em; }
 
 .message { max-width: 34rem; }
 h1 { font-weight: 400; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -0.005em; text-wrap: balance; margin-bottom: 28px; }
 h1 em { font-style: italic; color: var(--sand); }
-.message p { font-size: clamp(18px, 1.35vw, 21px); line-height: 1.55; color: var(--mist); max-width: 29rem; }
-.message p + p { margin-top: 14px; }
+.message > p { font-size: clamp(18px, 1.35vw, 21px); font-weight: 400; line-height: 1.5; color: var(--copy); max-width: 29rem; }
+.message > p + p { margin-top: 14px; }
 
 .notify { margin-top: 36px; max-width: 30rem; }
 .status {
@@ -142,7 +143,7 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 .tagline::before { transform-origin: center; animation: rule 1.8s cubic-bezier(.4,0,.2,1) 1s backwards; }
 @keyframes rule { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
 .tagline > span { animation: tag 1.8s cubic-bezier(.2,.6,.2,1) 1.7s backwards; }
-@keyframes tag { from { opacity: 0; letter-spacing: 0.2em; margin-right: -0.2em; transform: translateY(6px); } to { opacity: 1; letter-spacing: 0.69em; margin-right: -0.69em; transform: none; } }
+@keyframes tag { from { opacity: 0; letter-spacing: 0.2em; margin-right: -0.2em; transform: translateY(6px); } to { opacity: 1; letter-spacing: 0.42em; margin-right: -0.42em; transform: none; } }
 
 /* Kum saati */
 .countrow { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px); margin-bottom: 22px; }
@@ -177,10 +178,12 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 }
 @media (max-width: 767px) {
   .brand { align-self: center; }
+  .countrow .count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex: 1; min-width: 0; }
+  .count .unit { align-items: center; padding-inline: 0; }
+  .count .lab { font-size: 10px; letter-spacing: 0.12em; }
 }
-@media (max-width: 380px) {
-  .unit { padding-inline: 9px; }
-  .lab { letter-spacing: 0.12em; }
+@media (max-width: 360px) {
+  .count .lab { letter-spacing: 0.06em; }
 }
 
 .launch-signup { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
@@ -188,29 +191,48 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 .launch-signup #sib-container { width: 100%; max-width: none; padding: 0; margin: 0; background: transparent; border: 0; text-align: left; }
 .launch-signup .sib-form-block { padding-inline: 0; }
 .launch-signup h2 { font: 400 26px/1.2 var(--display); }
+.launch-signup #sib-form,
+.phone-signup { display: grid; gap: 10px; padding-top: 8px; }
 .launch-signup #sib-form label[for="EMAIL"],
-.phone-signup > label[for="launch-phone"] {
+.phone-signup label[for="launch-phone"] {
   font: 500 15px/1.45 var(--body);
   color: var(--bone);
 }
-.launch-signup #sib-form p { font: inherit; color: inherit; }
-.launch-signup #sib-form .sib-input .entry__field {
+.launch-signup #sib-form label[for="EMAIL"],
+.phone-signup label[for="launch-phone"] { display: block; margin: 0 0 10px; }
+.launch-signup #sib-form label[for="EMAIL"]::after,
+.required-mark { color: #f2b8a9; margin-inline-start: 0.2em; }
+.launch-signup #sib-form .sib-input .entry__field,
+.phone-field {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
   background: transparent;
-  border-color: var(--line);
-  margin: 0 0 10px;
 }
+.launch-signup #sib-form .sib-input .entry__field:focus-within,
+.phone-field:focus-within { border-color: var(--sand); box-shadow: none; }
 .launch-signup #sib-form #EMAIL,
 .phone-field input {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  height: 44px;
+  height: 42px;
   padding: 0 12px;
+  border: 0;
+  background: transparent;
   font: 400 16px/1.45 var(--body);
   color: var(--bone);
 }
-.launch-signup #sib-form #EMAIL { height: 42px; }
 .launch-signup #sib-form #EMAIL::placeholder { color: var(--mist); }
+.launch-signup #sib-form .sib-optin .entry__choice {
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
+}
 .launch-signup #sib-form .sib-optin .entry__choice label,
 .phone-consent {
   display: grid;
@@ -234,7 +256,7 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
   margin: 2px 0 0;
   accent-color: var(--sand);
 }
-.launch-signup #sib-form .sib-optin .entry__choice p { margin: 0; text-align: left; }
+
 .launch-signup #sib-form input:focus-visible,
 .launch-signup #sib-form button:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
 .message .launch-note { margin-top: 10px; font: 400 12px/1.45 var(--body); color: var(--mist); }
@@ -267,18 +289,19 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 }
 .phone-signup-status[data-state="error"] { color: #f2b8a9; border-color: currentColor; }
 .launch-signup .signup-note,
-.launch-signup #sib-form .entry__specification,
 .phone-signup p {
-  font: 400 13px/1.5 var(--body); color: var(--mist);
+  font: 400 13px/1.5 var(--body); color: var(--copy);
 }
 .signup-note { margin-top: 8px; }
-.phone-signup { display: grid; gap: 10px; padding-top: 8px; font: 400 15px/1.45 var(--body); }
-.phone-field { display: flex; align-items: center; gap: 10px; }
-.phone-field span { flex: none; }
-.phone-field input {
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 3px;
+.launch-signup #sib-form .entry__specification {
+  margin: 6px 0 0;
+  font: 400 12px/1.45 var(--body); color: var(--copy);
+}
+.phone-field span {
+  flex: none;
+  padding-inline-start: 12px;
+  font: 400 16px/1.45 var(--body);
+  color: var(--bone);
 }
 .launch-signup #sib-form button[type="submit"],
 .launch-signup .phone-signup button[type="submit"] {
@@ -287,9 +310,9 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  min-height: 40px;
-  padding: 8px 18px;
-  font: 700 16px/23px Helvetica, sans-serif;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: 500 15px/1.4 var(--body);
   letter-spacing: normal;
   text-align: center;
   white-space: normal;
@@ -317,10 +340,8 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 
     <div class="message">
       <h1>Giyinmek yalnızca görünmek için değil, <em>iyi hissetmek</em> içindir.</h1>
-      <p>İyi giyinmenin herkes için ulaşılabilir olması gerektiğine inanıyoruz. Özenle seçilmiş kumaşların, kaliteli işçiliğin ve konforlu tasarımların avantajlı fiyatlarla buluşması gerektiğini düşünüyoruz.</p>
-      <p>VELSHO’yu tam da bu anlayışla kurduk.</p>
-      <p>Kendiniz ve sevdikleriniz için konforu, şıklığı ve sadeliği bir araya getirdik. Her ürünümüzü, sadece bugün değil, uzun süre severek giymeniz için özenle hazırladık.</p>
-      <p>Bu güzel başlangıca özel, ilk siparişinizde kullanabileceğiniz ve Kurban Bayramı’nın sonuna kadar geçerli olacak, sizi şaşırtacak bir indirim fırsatı hazırlıyoruz. İster kendiniz kullanın, ister sevdiklerinize hediye edin. Şimdiden kaydolun, VELSHO’yu ilk keşfedenlerden olun.</p>
+      <p>VELSHO’yu iyi giyinmenin herkes için ulaşılabilir olması gerektiğine inanarak kurduk. Özenle seçilmiş kumaşları, rahat kesimleri ve sade tasarımları bir araya getiriyoruz.</p>
+      <p>Kendiniz ve sevdikleriniz için, gün boyu iyi hissettiren ve uzun süre severek giyeceğiniz kıyafetler hazırlıyoruz.</p>
 
       <div class="notify">
         <div class="status">İlk koleksiyon · 1 Şubat 2027</div>
@@ -344,7 +365,8 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
         </div>
       </div>
       <section class="launch-signup" aria-labelledby="launch-signup-title">
-        <h2 id="launch-signup-title">VELSHO’yu İlk Keşfedenlerden Olun</h2>
+        <h2 id="launch-signup-title">Açılışa özel kayıt</h2>
+        <p class="signup-note">İlk siparişinizde kullanabileceğiniz açılış indirim kodunu alın. Kod, Kurban Bayramı’nın sonuna kadar geçerli.</p>
         <p class="signup-note">Ücretsiz kayıt. Alışveriş zorunluluğu yok.</p>
         <div class="signup-methods" role="group" aria-label="Kayıt yöntemi">
           <input id="signup-email" type="radio" name="signup-method" checked>
@@ -361,7 +383,7 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
                   <path d="M256 40c118.621 0 216 96.075 216 216 0 119.291-96.61 216-216 216-119.244 0-216-96.562-216-216 0-119.203 96.602-216 216-216m0-32C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm-11.49 120h22.979c6.823 0 12.274 5.682 11.99 12.5l-7 168c-.268 6.428-5.556 11.5-11.99 11.5h-8.979c-6.433 0-11.722-5.073-11.99-11.5l-7-168c-.283-6.818 5.167-12.5 11.99-12.5zM256 340c-15.464 0-28 12.536-28 28s12.536 28 28 28 28-12.536 28-28-12.536-28-28-28z" />
                 </svg>
                 <span class="sib-form-message-panel__inner-text">
-                        Kaydını şu anda alamadık. Lütfen tekrar dene.
+                        Kaydınızı şu anda alamadık. Lütfen tekrar deneyin.
                   </span>
               </div>
             </div>
@@ -373,58 +395,54 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
                   <path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 464c-118.664 0-216-96.055-216-216 0-118.663 96.055-216 216-216 118.664 0 216 96.055 216 216 0 118.663-96.055 216-216 216zm141.63-274.961L217.15 376.071c-4.705 4.667-12.303 4.637-16.97-.068l-85.878-86.572c-4.667-4.705-4.637-12.303.068-16.97l8.52-8.451c4.705-4.667 12.303-4.637 16.97.068l68.976 69.533 163.441-162.13c4.705-4.667 12.303-4.637 16.97.068l8.451 8.52c4.668 4.705 4.637 12.303-.068 16.97z" />
                 </svg>
                 <span class="sib-form-message-panel__inner-text">
-                        Son bir adım kaldı. E-postana gönderdiğimiz bağlantıya tıklayıp kaydını doğrula.
+                        Kaydınızı aldık. Bir doğrulama bağlantısı gelirse kaydınızı tamamlamak için bağlantıya tıklayın.
                   </span>
               </div>
             </div>
             <div></div>
             <div id="sib-container" class="sib-container--large sib-container--vertical">
               <form id="sib-form" method="POST" action="https://24abf093.sibforms.com/serve/MUIFAJZhJLlwGuT2k5En25hlodHljr74QuMgTUPDoYMBg5wuAK__Ttup1jUa2S8bT9hVl1tkRwxb7hKW4gXKxRNotFjdi913qgNHmacQa8lGPy4eN27FpYeu7vvcPVF8zSu_OIktePNk7OcRHnc5sZeV9GLl-lIAV4uXAYW3a2Jq3GfRXvP7a-uiInUqfD5sGnaOvwjEQ7YQy_bOow==" data-type="subscription">
-                <div style="padding: 8px 0;">
+                <div>
                   <div class="sib-input sib-form-block">
                     <div class="form__entry entry_block">
                       <div class="form__label-row ">
-                        <label class="entry__label" for="EMAIL" data-required="*">E-posta adresin</label>
+                        <label class="entry__label" for="EMAIL" data-required="*">E-posta adresiniz</label>
                         <div class="entry__field">
-                          <input aria-describedby="sib-field-e8cd76257f910aab0e85aaf942f5398c-3-help" class="input " type="email" id="EMAIL" name="EMAIL" autocomplete="email" value="" placeholder="ornek@eposta.com" data-required="true" required />
+                          <input class="input " type="email" id="EMAIL" name="EMAIL" autocomplete="email" value="" placeholder="ornek@eposta.com" data-required="true" required />
                         </div>
                       </div>
                       <div id="sib-field-e8cd76257f910aab0e85aaf942f5398c-3-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
                       </div>
-                      <div id="sib-field-e8cd76257f910aab0e85aaf942f5398c-3-help" class="entry__specification">
-                        Kaydını e-postana gelen bağlantıyla doğrula.
-                      </div>
                     </div>
                   </div>
                 </div>
-                <div style="padding: 8px 0;">
+                <div>
                   <div class="sib-optin sib-form-block" data-required="true">
                     <div class="form__entry entry_mcq">
                       <div class="form__label-row ">
-                        <div class="entry__choice" style="">
+                        <div class="entry__choice">
                           <label>
                             <input type="checkbox" class="input_replaced" value="1" aria-describedby="sib-field-e8cd76257f910aab0e85aaf942f5398c-4-help" id="OPT_IN" name="OPT_IN" required />
-                            <span class="checkbox checkbox_tick_positive" aria-hidden="true"
-                    style="margin-left:"
-                    ></span><span><p>VELSHO’nun ilk koleksiyon duyurusunu ve açılışa özel indirim kodunu e-posta ile almak istiyorum.</p></span>
+                            <span class="checkbox checkbox_tick_positive" aria-hidden="true"></span>
+                            <span>VELSHO’nun ilk koleksiyon duyurusunu ve açılışa özel indirim kodunu e-posta ile almak istiyorum.</span>
                           </label>
                         </div>
                       </div>
                       <div id="sib-field-e8cd76257f910aab0e85aaf942f5398c-4-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
                       </div>
                       <div id="sib-field-e8cd76257f910aab0e85aaf942f5398c-4-help" class="entry__specification">
-                        E-postadaki bağlantıyı kullanarak listeden ayrılabilirsin.
+                        E-postadaki bağlantıyı kullanarak listeden ayrılabilirsiniz.
                       </div>
                     </div>
                   </div>
                 </div>
-                <div style="padding: 8px 0;">
+                <div>
                   <div class="sib-form-block" style="text-align: left">
                     <button class="sib-form-block__button sib-form-block__button-with-loader" form="sib-form" type="submit">
                       <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512">
                         <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z" />
                       </svg>
-                      Açılışa Özel Avantajdan Faydalanmak İstiyorum
+                      Açılış avantajından yararlan
                     </button>
                   </div>
                 </div>
@@ -434,21 +452,23 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
             </div>
           </div>
         </div>
-        <p class="launch-note">Destek gerekirse <a href="https://24abf093.sibforms.com/v2/serve/MUIFAJZhJLlwGuT2k5En25hlodHljr74QuMgTUPDoYMBg5wuAK__Ttup1jUa2S8bT9hVl1tkRwxb7hKW4gXKxRNotFjdi913qgNHmacQa8lGPy4eN27FpYeu7vvcPVF8zSu_OIktePNk7OcRHnc5sZeV9GLl-lIAV4uXAYW3a2Jq3GfRXvP7a-uiInUqfD5sGnaOvwjEQ7YQy_bOow==" target="_blank" rel="noopener">formu ayrı sekmede aç</a>.</p>
+        <p class="launch-note">Form açılmazsa <a href="https://24abf093.sibforms.com/v2/serve/MUIFAJZhJLlwGuT2k5En25hlodHljr74QuMgTUPDoYMBg5wuAK__Ttup1jUa2S8bT9hVl1tkRwxb7hKW4gXKxRNotFjdi913qgNHmacQa8lGPy4eN27FpYeu7vvcPVF8zSu_OIktePNk7OcRHnc5sZeV9GLl-lIAV4uXAYW3a2Jq3GfRXvP7a-uiInUqfD5sGnaOvwjEQ7YQy_bOow==" target="_blank" rel="noopener">ayrı sekmede açın</a>.</p>
           </div>
           <div id="phone-signup-panel" class="signup-panel">
           <form class="phone-signup" method="post" action="https://24abf093.sibforms.com/serve/MUIFAHI4m46HRJpc8niYwVbXCL9ETZ6DU9iql6Z0EW0W8ZbVwnDfppq9dmnRdZdsRpAuNLcNt9I8RgrVUFKiJaCAavpAH4EdqCXh6yAItrZE4frEy9WnYZieNuZxz0Z_3T8Yhp31d436VQnStfkV-AhfDeHCVXnedRgTtDGjfc5N9BJlSJJDPYj6I5dblUGaGrIKGOTOrLrDmS-XWw==">
-            <label for="launch-phone">Cep telefonu numaran</label>
-            <div class="phone-field">
-              <span aria-hidden="true">+90</span>
-              <input id="launch-phone" name="SMS" type="tel" autocomplete="tel-national" inputmode="numeric" pattern="5[0-9]{9}" maxlength="10" required aria-describedby="launch-phone-help">
+            <div>
+              <label for="launch-phone">Cep telefonu numaranız<span class="required-mark" aria-hidden="true">*</span></label>
+              <div class="phone-field">
+                <span aria-hidden="true">+90</span>
+                <input id="launch-phone" name="SMS" type="tel" autocomplete="tel-national" inputmode="numeric" pattern="5[0-9]{9}" maxlength="10" required aria-describedby="launch-phone-help">
+              </div>
             </div>
-            <p id="launch-phone-help">Başında 0 olmadan 10 haneli cep telefonu numaranı gir.</p>
+            <p id="launch-phone-help">Başında 0 olmadan 10 haneli numaranızı girin.</p>
             <label class="phone-consent" for="launch-sms-opt-in">
               <input id="launch-sms-opt-in" name="OPT_IN" value="1" type="checkbox" required>
               <span>VELSHO’nun ilk koleksiyon duyurusunu ve açılışa özel indirim kodunu SMS ile almak istiyorum.</span>
             </label>
-            <button type="submit">Açılışa Özel Avantajdan Faydalanmak İstiyorum</button>
+            <button type="submit">Açılış avantajından yararlan</button>
             <input type="hidden" name="SMS__COUNTRY_CODE" value="+90">
             <input type="hidden" name="email_address_check" value="">
             <input type="hidden" name="locale" value="en">
@@ -489,10 +509,10 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 <script>
   window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
   window.LOCALE = 'en';
-  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "E-posta adresini kontrol edip tekrar dene.";
-  window.REQUIRED_ERROR_MESSAGE = "Bu alanı doldurman gerekiyor. ";
-  window.GENERIC_INVALID_MESSAGE = "E-posta adresini kontrol edip tekrar dene.";
-  window.INVALID_NUMBER = "E-posta adresini kontrol edip tekrar dene.";
+  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "E-posta adresinizi kontrol edip tekrar deneyin.";
+  window.REQUIRED_ERROR_MESSAGE = "Bu alanı doldurun.";
+  window.GENERIC_INVALID_MESSAGE = "E-posta adresinizi kontrol edip tekrar deneyin.";
+  window.INVALID_NUMBER = "E-posta adresinizi kontrol edip tekrar deneyin.";
   window.INVALID_DATE = "Please enter a valid date";
   window.REQUIRED_MULTISELECT_MESSAGE = 'Please select at least 1 option';
   window.translation = {
@@ -517,7 +537,7 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 
     button.disabled = true;
     status.dataset.state = 'pending';
-    status.textContent = 'Kaydın gönderiliyor…';
+    status.textContent = 'Kaydınız gönderiliyor…';
 
     try {
       const url = new URL(form.action);
@@ -528,10 +548,10 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 
       form.reset();
       status.dataset.state = 'success';
-      status.textContent = 'Kaydın VELSHO lansman listesine alındı.';
+      status.textContent = 'Kaydınız VELSHO lansman listesine alındı.';
     } catch {
       status.dataset.state = 'error';
-      status.textContent = 'Kaydını doğrulayamadık. Lütfen tekrar dene.';
+      status.textContent = 'Kaydınızı şu anda alamadık. Lütfen tekrar deneyin.';
     } finally {
       button.disabled = false;
     }
