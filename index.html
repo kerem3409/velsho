@@ -216,7 +216,6 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 .launch-signup #sib-form button:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
 .message .launch-note { margin-top: 10px; font: 400 12px/1.45 var(--body); color: var(--mist); }
 .launch-note a { color: var(--bone); }
-.launch-signup #sib-form button { white-space: normal; }
 .signup-methods {
   position: relative;
   display: grid;
@@ -264,9 +263,25 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 }
 .phone-consent input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--sand); }
 .phone-consent span { font-size: 14px; }
-.phone-signup button {
-  justify-self: start; padding: 11px 14px; font: 500 15px/1.4 var(--body);
-  text-align: left; color: var(--olive); background: var(--bone); border: 0; border-radius: 3px; cursor: pointer;
+.launch-signup #sib-form button[type="submit"],
+.launch-signup .phone-signup button[type="submit"] {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 18px;
+  font: 700 16px/23px Helvetica, sans-serif;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  color: var(--olive);
+  background: var(--bone);
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
 }
 .signup-methods > input:focus-visible + label, .phone-signup :focus-visible {
   outline: 2px solid var(--sand); outline-offset: 3px;
@@ -389,7 +404,7 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
                 </div>
                 <div style="padding: 8px 0;">
                   <div class="sib-form-block" style="text-align: left">
-                    <button class="sib-form-block__button sib-form-block__button-with-loader" style="font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#2f3a2e; background-color:#edeae2; border-width:0px; border-radius:3px;" form="sib-form" type="submit">
+                    <button class="sib-form-block__button sib-form-block__button-with-loader" form="sib-form" type="submit">
                       <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512">
                         <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z" />
                       </svg>
