@@ -229,6 +229,15 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
   width: 100%; min-width: 0; padding: 10px 12px; font: inherit;
   color: var(--bone); background: transparent; border: 1px solid var(--line); border-radius: 3px;
 }
+.phone-consent {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  cursor: pointer;
+}
+.phone-consent input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--sand); }
+.phone-consent span { font-size: 14px; }
 .phone-signup button {
   justify-self: start; padding: 11px 14px; font: 500 15px/1.4 var(--body);
   text-align: left; color: var(--olive); background: var(--bone); border: 0; border-radius: 3px; cursor: pointer;
@@ -375,6 +384,10 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
               <input id="launch-phone" name="SMS" type="tel" autocomplete="tel-national" inputmode="numeric" pattern="5[0-9]{9}" maxlength="10" required aria-describedby="launch-phone-help">
             </div>
             <p id="launch-phone-help">Başında 0 olmadan 10 haneli cep telefonu numaranı gir.</p>
+            <label class="phone-consent" for="launch-sms-opt-in">
+              <input id="launch-sms-opt-in" name="OPT_IN" value="1" type="checkbox" required>
+              <span>VELSHO’nun ilk koleksiyon duyurusunu ve açılışa özel indirim kodunu SMS ile almak istiyorum.</span>
+            </label>
             <button type="submit">Açılışa Özel Avantajdan Faydalanmak İstiyorum</button>
             <input type="hidden" name="SMS__COUNTRY_CODE" value="+90">
             <input type="hidden" name="email_address_check" value="">
