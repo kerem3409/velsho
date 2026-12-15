@@ -214,10 +214,33 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 .message .launch-note { margin-top: 10px; font: 400 12px/1.45 var(--body); color: var(--mist); }
 .launch-note a { color: var(--bone); }
 .launch-signup #sib-form button { white-space: normal; }
-.signup-method { border-top: 1px solid var(--line); margin-top: 16px; }
-.signup-method summary {
-  padding: 12px 0; cursor: pointer; font: 500 15px/1.4 var(--body);
+.signup-methods {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
 }
+.signup-methods > input {
+  position: absolute; width: 1px; height: 1px; opacity: 0;
+}
+.signup-methods > label {
+  display: grid; place-items: center; min-height: 44px; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 3px;
+  color: var(--bone); cursor: pointer; text-align: center; font: 500 15px/1.4 var(--body);
+}
+.signup-methods > input:checked + label {
+  color: var(--olive); background: var(--bone); border-color: var(--bone);
+}
+.signup-panel { display: none; grid-column: 1 / -1; min-width: 0; }
+#signup-email:checked ~ #email-signup-panel,
+#signup-phone:checked ~ #phone-signup-panel { display: block; }
+.phone-signup button:disabled { cursor: wait; opacity: .65; }
+.phone-signup-status:not(:empty) {
+  margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 3px; font: 500 15px/1.45 var(--body); color: var(--bone);
+}
+.phone-signup-status[data-state="error"] { color: #f2b8a9; border-color: currentColor; }
 .launch-signup .signup-note, .phone-signup p {
   font: 400 13px/1.5 var(--body); color: var(--mist);
 }
@@ -242,7 +265,7 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
   justify-self: start; padding: 11px 14px; font: 500 15px/1.4 var(--body);
   text-align: left; color: var(--olive); background: var(--bone); border: 0; border-radius: 3px; cursor: pointer;
 }
-.signup-method summary:focus-visible, .phone-signup :focus-visible {
+.signup-methods > input:focus-visible + label, .phone-signup :focus-visible {
   outline: 2px solid var(--sand); outline-offset: 3px;
 }
 </style>
@@ -288,8 +311,12 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
       <section class="launch-signup" aria-labelledby="launch-signup-title">
         <h2 id="launch-signup-title">VELSHO’yu İlk Keşfedenlerden Olun</h2>
         <p class="signup-note">Ücretsiz kayıt. Alışveriş zorunluluğu yok.</p>
-        <details class="signup-method" name="launch-signup-method" open>
-          <summary>E-posta ile</summary>
+        <div class="signup-methods" role="group" aria-label="Kayıt yöntemi">
+          <input id="signup-email" type="radio" name="signup-method" checked>
+          <label for="signup-email">E-posta ile</label>
+          <input id="signup-phone" type="radio" name="signup-method">
+          <label for="signup-phone">Telefon ile</label>
+          <div id="email-signup-panel" class="signup-panel">
           <div class="sib-form">
           <div id="sib-form-container" class="sib-form-container">
             <div id="error-message" role="alert" aria-atomic="true" class="sib-form-message-panel" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;
@@ -374,9 +401,8 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
           </div>
         </div>
         <p class="launch-note">Destek gerekirse <a href="https://24abf093.sibforms.com/v2/serve/MUIFAJZhJLlwGuT2k5En25hlodHljr74QuMgTUPDoYMBg5wuAK__Ttup1jUa2S8bT9hVl1tkRwxb7hKW4gXKxRNotFjdi913qgNHmacQa8lGPy4eN27FpYeu7vvcPVF8zSu_OIktePNk7OcRHnc5sZeV9GLl-lIAV4uXAYW3a2Jq3GfRXvP7a-uiInUqfD5sGnaOvwjEQ7YQy_bOow==" target="_blank" rel="noopener">formu ayrı sekmede aç</a>.</p>
-        </details>
-        <details class="signup-method" name="launch-signup-method">
-          <summary>Telefon ile</summary>
+          </div>
+          <div id="phone-signup-panel" class="signup-panel">
           <form class="phone-signup" method="post" action="https://24abf093.sibforms.com/serve/MUIFAHI4m46HRJpc8niYwVbXCL9ETZ6DU9iql6Z0EW0W8ZbVwnDfppq9dmnRdZdsRpAuNLcNt9I8RgrVUFKiJaCAavpAH4EdqCXh6yAItrZE4frEy9WnYZieNuZxz0Z_3T8Yhp31d436VQnStfkV-AhfDeHCVXnedRgTtDGjfc5N9BJlSJJDPYj6I5dblUGaGrIKGOTOrLrDmS-XWw==">
             <label for="launch-phone">Cep telefonu numaran</label>
             <div class="phone-field">
@@ -394,7 +420,9 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
             <input type="hidden" name="locale" value="en">
             <input type="hidden" name="html_type" value="simple">
           </form>
-        </details>
+          <p id="phone-signup-status" class="phone-signup-status" role="status" aria-atomic="true"></p>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -442,6 +470,39 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
     }
   };
   var AUTOHIDE = Boolean(0);
+</script>
+<script>
+(function () {
+  const form = document.querySelector('.phone-signup');
+  const button = form.querySelector('button[type="submit"]');
+  const status = document.getElementById('phone-signup-status');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+
+    button.disabled = true;
+    status.dataset.state = 'pending';
+    status.textContent = 'Kaydın gönderiliyor…';
+
+    try {
+      const url = new URL(form.action);
+      url.searchParams.set('isAjax', '1');
+      const response = await fetch(url, { method: 'POST', body: new FormData(form) });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) throw new Error('Kayıt başarısız');
+
+      form.reset();
+      status.dataset.state = 'success';
+      status.textContent = 'Kaydın VELSHO lansman listesine alındı.';
+    } catch {
+      status.dataset.state = 'error';
+      status.textContent = 'Kaydını doğrulayamadık. Lütfen tekrar dene.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
 </script>
 <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 </body>
