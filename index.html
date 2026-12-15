@@ -187,35 +187,52 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 .launch-signup .sib-form,
 .launch-signup #sib-container { width: 100%; max-width: none; padding: 0; margin: 0; background: transparent; border: 0; text-align: left; }
 .launch-signup .sib-form-block { padding-inline: 0; }
-.launch-signup h2 { font: 400 clamp(26px, 2.4vw, 34px)/1.2 var(--display); }
+.launch-signup h2 { font: 400 26px/1.2 var(--display); }
+.launch-signup #sib-form label[for="EMAIL"],
+.phone-signup > label[for="launch-phone"] {
+  font: 500 15px/1.45 var(--body);
+  color: var(--bone);
+}
 .launch-signup #sib-form p { font: inherit; color: inherit; }
 .launch-signup #sib-form .sib-input .entry__field {
   background: transparent;
   border-color: var(--line);
+  margin: 0 0 10px;
 }
-.launch-signup #sib-form #EMAIL { color: var(--bone); }
+.launch-signup #sib-form #EMAIL,
+.phone-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  font: 400 16px/1.45 var(--body);
+  color: var(--bone);
+}
+.launch-signup #sib-form #EMAIL { height: 42px; }
 .launch-signup #sib-form #EMAIL::placeholder { color: var(--mist); }
-.launch-signup #sib-form .sib-optin .entry__choice label {
-  position: relative;
+.launch-signup #sib-form .sib-optin .entry__choice label,
+.phone-consent {
   display: grid;
   grid-template-columns: 16px minmax(0, 1fr);
   align-items: start;
   column-gap: 10px;
   text-indent: 0;
   white-space: normal;
+  font: 400 14px/1.45 var(--body);
+  color: var(--bone);
+  cursor: pointer;
 }
-.launch-signup #sib-form .sib-optin .entry__choice label > .checkbox {
-  grid-column: 1;
+.launch-signup #sib-form .sib-optin .entry__choice .checkbox { display: none; }
+.launch-signup #sib-form .sib-optin #OPT_IN,
+.phone-consent input {
+  position: static;
+  z-index: auto;
+  opacity: 1;
   width: 16px;
   height: 16px;
   margin: 2px 0 0;
-}
-.launch-signup #sib-form .sib-optin .entry__choice label > span:last-child {
-  grid-column: 2;
-}
-.launch-signup #sib-form .sib-optin .entry__choice label > #OPT_IN {
-  inset-block-start: 2px;
-  inset-inline-start: 0;
+  accent-color: var(--sand);
 }
 .launch-signup #sib-form .sib-optin .entry__choice p { margin: 0; text-align: left; }
 .launch-signup #sib-form input:focus-visible,
@@ -249,7 +266,9 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
   border-radius: 3px; font: 500 15px/1.45 var(--body); color: var(--bone);
 }
 .phone-signup-status[data-state="error"] { color: #f2b8a9; border-color: currentColor; }
-.launch-signup .signup-note, .phone-signup p {
+.launch-signup .signup-note,
+.launch-signup #sib-form .entry__specification,
+.phone-signup p {
   font: 400 13px/1.5 var(--body); color: var(--mist);
 }
 .signup-note { margin-top: 8px; }
@@ -257,18 +276,10 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 .phone-field { display: flex; align-items: center; gap: 10px; }
 .phone-field span { flex: none; }
 .phone-field input {
-  width: 100%; min-width: 0; padding: 10px 12px; font: inherit;
-  color: var(--bone); background: transparent; border: 1px solid var(--line); border-radius: 3px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 3px;
 }
-.phone-consent {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 9px;
-  cursor: pointer;
-}
-.phone-consent input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--sand); }
-.phone-consent span { font-size: 14px; }
 .launch-signup #sib-form button[type="submit"],
 .launch-signup .phone-signup button[type="submit"] {
   display: block;
@@ -373,14 +384,14 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
                   <div class="sib-input sib-form-block">
                     <div class="form__entry entry_block">
                       <div class="form__label-row ">
-                        <label class="entry__label" style="font-weight: 700; text-align: left; font-family:Helvetica, sans-serif; font-size:16px; font-weight:700; text-align:left; color:#edeae2;" for="EMAIL" data-required="*">E-posta adresin</label>
+                        <label class="entry__label" for="EMAIL" data-required="*">E-posta adresin</label>
                         <div class="entry__field">
                           <input aria-describedby="sib-field-e8cd76257f910aab0e85aaf942f5398c-3-help" class="input " type="email" id="EMAIL" name="EMAIL" autocomplete="email" value="" placeholder="ornek@eposta.com" data-required="true" required />
                         </div>
                       </div>
                       <div id="sib-field-e8cd76257f910aab0e85aaf942f5398c-3-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
                       </div>
-                      <div id="sib-field-e8cd76257f910aab0e85aaf942f5398c-3-help" class="entry__specification" style="font-family:Helvetica, sans-serif; font-size:12px; text-align:left; color:#b9b8a6; text-align: left ">
+                      <div id="sib-field-e8cd76257f910aab0e85aaf942f5398c-3-help" class="entry__specification">
                         Kaydını e-postana gelen bağlantıyla doğrula.
                       </div>
                     </div>
@@ -395,13 +406,13 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
                             <input type="checkbox" class="input_replaced" value="1" aria-describedby="sib-field-e8cd76257f910aab0e85aaf942f5398c-4-help" id="OPT_IN" name="OPT_IN" required />
                             <span class="checkbox checkbox_tick_positive" aria-hidden="true"
                     style="margin-left:"
-                    ></span><span style="font-family:Helvetica, sans-serif; font-size:14px; text-align:left; color:#edeae2; background-color:transparent;"><p>VELSHO’nun ilk koleksiyon duyurusunu ve açılışa özel indirim kodunu e-posta ile almak istiyorum.</p></span>
+                    ></span><span><p>VELSHO’nun ilk koleksiyon duyurusunu ve açılışa özel indirim kodunu e-posta ile almak istiyorum.</p></span>
                           </label>
                         </div>
                       </div>
                       <div id="sib-field-e8cd76257f910aab0e85aaf942f5398c-4-error" class="entry__error entry__error--primary" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;">
                       </div>
-                      <div id="sib-field-e8cd76257f910aab0e85aaf942f5398c-4-help" class="entry__specification" style="font-family:Helvetica, sans-serif; font-size:12px; text-align:left; color:#b9b8a6; text-align:left">
+                      <div id="sib-field-e8cd76257f910aab0e85aaf942f5398c-4-help" class="entry__specification">
                         E-postadaki bağlantıyı kullanarak listeden ayrılabilirsin.
                       </div>
                     </div>
