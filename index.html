@@ -186,7 +186,29 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 .launch-signup .sib-form-block { padding-inline: 0; }
 .launch-signup h2 { font: 400 clamp(26px, 2.4vw, 34px)/1.2 var(--display); }
 .launch-signup #sib-form p { font: inherit; color: inherit; }
-.launch-signup #sib-form .entry__choice label { display: flex; align-items: flex-start; white-space: normal; }
+.launch-signup #sib-form .sib-optin .entry__choice label {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 10px;
+  text-indent: 0;
+  white-space: normal;
+}
+.launch-signup #sib-form .sib-optin .entry__choice label > .checkbox {
+  grid-column: 1;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+}
+.launch-signup #sib-form .sib-optin .entry__choice label > span:last-child {
+  grid-column: 2;
+}
+.launch-signup #sib-form .sib-optin .entry__choice label > #OPT_IN {
+  inset-block-start: 2px;
+  inset-inline-start: 0;
+}
+.launch-signup #sib-form .sib-optin .entry__choice p { margin: 0; text-align: left; }
 .launch-signup #sib-form input:focus-visible,
 .launch-signup #sib-form button:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
 .message .launch-note { margin-top: 10px; font: 400 12px/1.45 var(--body); color: var(--mist); }
