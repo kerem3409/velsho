@@ -214,6 +214,28 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 .message .launch-note { margin-top: 10px; font: 400 12px/1.45 var(--body); color: var(--mist); }
 .launch-note a { color: var(--bone); }
 .launch-signup #sib-form button { white-space: normal; }
+.signup-method { border-top: 1px solid var(--line); margin-top: 16px; }
+.signup-method summary {
+  padding: 12px 0; cursor: pointer; font: 500 15px/1.4 var(--body);
+}
+.launch-signup .signup-note, .phone-signup p {
+  font: 400 13px/1.5 var(--body); color: var(--mist);
+}
+.signup-note { margin-top: 8px; }
+.phone-signup { display: grid; gap: 10px; padding-top: 8px; font: 400 15px/1.45 var(--body); }
+.phone-field { display: flex; align-items: center; gap: 10px; }
+.phone-field span { flex: none; }
+.phone-field input {
+  width: 100%; min-width: 0; padding: 10px 12px; font: inherit;
+  color: var(--bone); background: transparent; border: 1px solid var(--line); border-radius: 3px;
+}
+.phone-signup button {
+  justify-self: start; padding: 11px 14px; font: 500 15px/1.4 var(--body);
+  text-align: left; color: var(--olive); background: var(--bone); border: 0; border-radius: 3px; cursor: pointer;
+}
+.signup-method summary:focus-visible, .phone-signup :focus-visible {
+  outline: 2px solid var(--sand); outline-offset: 3px;
+}
 </style>
 </head>
 <body>
@@ -228,7 +250,10 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
 
     <div class="message">
       <h1>Giyinmek yalnızca görünmek için değil, <em>iyi hissetmek</em> içindir.</h1>
-      <p>Bir giysiyi ne kadar sevdiğimizi, dolabı açınca elimizin yine ona gitmesinden anlarız. VELSHO’yu bu düşünceyle kurduk. Bir kıyafetin kumaşına, üzerinizdeki duruşuna ve gün boyu size nasıl hissettirdiğine önem veriyoruz.</p>
+      <p>İyi giyinmenin herkes için ulaşılabilir olması gerektiğine inanıyoruz. Özenle seçilmiş kumaşların, kaliteli işçiliğin ve konforlu tasarımların avantajlı fiyatlarla buluşması gerektiğini düşünüyoruz.</p>
+      <p>VELSHO’yu tam da bu anlayışla kurduk.</p>
+      <p>Kendiniz ve sevdikleriniz için konforu, şıklığı ve sadeliği bir araya getirdik. Her ürünümüzü, sadece bugün değil, uzun süre severek giymeniz için özenle hazırladık.</p>
+      <p>Bu güzel başlangıca özel, ilk siparişinizde kullanabileceğiniz ve Kurban Bayramı’nın sonuna kadar geçerli olacak, sizi şaşırtacak bir indirim fırsatı hazırlıyoruz. İster kendiniz kullanın, ister sevdiklerinize hediye edin. Şimdiden kaydolun, VELSHO’yu ilk keşfedenlerden olun.</p>
 
       <div class="notify">
         <div class="status">İlk koleksiyon · 1 Şubat 2027</div>
@@ -251,8 +276,12 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
         </div>
         </div>
       </div>
-      <section class="launch-signup" aria-label="VELSHO lansman kaydı">
-        <div class="sib-form">
+      <section class="launch-signup" aria-labelledby="launch-signup-title">
+        <h2 id="launch-signup-title">VELSHO’yu İlk Keşfedenlerden Olun</h2>
+        <p class="signup-note">Ücretsiz kayıt. Alışveriş zorunluluğu yok.</p>
+        <details class="signup-method" name="launch-signup-method" open>
+          <summary>E-posta ile</summary>
+          <div class="sib-form">
           <div id="sib-form-container" class="sib-form-container">
             <div id="error-message" role="alert" aria-atomic="true" class="sib-form-message-panel" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#661d1d; background-color:#ffeded; border-color:#ff4949; border-radius:3px;
                 max-width:540px;">
@@ -281,18 +310,6 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
             <div id="sib-container" class="sib-container--large sib-container--vertical">
               <form id="sib-form" method="POST" action="https://24abf093.sibforms.com/serve/MUIFAJZhJLlwGuT2k5En25hlodHljr74QuMgTUPDoYMBg5wuAK__Ttup1jUa2S8bT9hVl1tkRwxb7hKW4gXKxRNotFjdi913qgNHmacQa8lGPy4eN27FpYeu7vvcPVF8zSu_OIktePNk7OcRHnc5sZeV9GLl-lIAV4uXAYW3a2Jq3GfRXvP7a-uiInUqfD5sGnaOvwjEQ7YQy_bOow==" data-type="subscription">
                 <div style="padding: 8px 0;">
-                  <div class="sib-form-block" style="font-family:Georgia, serif; font-size:28px; font-weight:700; text-align:left; color:#edeae2; background-color:transparent; text-align:left">
-                    <h2 id="launch-signup-title">İlk siparişine %20 indirim</h2>
-                  </div>
-                </div>
-                <div style="padding: 8px 0;">
-                  <div class="sib-form-block" style="font-family:Helvetica, sans-serif; font-size:16px; text-align:left; color:#edeae2; background-color:transparent; text-align:left">
-                    <div class="sib-text-form-block">
-                      <p>Lansman listesine katıl. İlk koleksiyonumuz 1 Şubat 2027’de satışa açıldığında indirim kodunu e-postana gönderelim.</p>
-                    </div>
-                  </div>
-                </div>
-                <div style="padding: 8px 0;">
                   <div class="sib-input sib-form-block">
                     <div class="form__entry entry_block">
                       <div class="form__label-row ">
@@ -319,7 +336,7 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
                             <input type="checkbox" class="input_replaced" value="1" aria-describedby="sib-field-e8cd76257f910aab0e85aaf942f5398c-4-help" id="OPT_IN" name="OPT_IN" required />
                             <span class="checkbox checkbox_tick_positive" aria-hidden="true"
                     style="margin-left:"
-                    ></span><span style="font-family:Helvetica, sans-serif; font-size:14px; text-align:left; color:#edeae2; background-color:transparent;"><p>VELSHO’nun ilk koleksiyon duyurusunu ve %20 indirim kodunu e-posta ile almak istiyorum.</p></span>
+                    ></span><span style="font-family:Helvetica, sans-serif; font-size:14px; text-align:left; color:#edeae2; background-color:transparent;"><p>VELSHO’nun ilk koleksiyon duyurusunu ve açılışa özel indirim kodunu e-posta ile almak istiyorum.</p></span>
                           </label>
                         </div>
                       </div>
@@ -337,7 +354,7 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
                       <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512">
                         <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z" />
                       </svg>
-                      Lansman listesine katıl
+                      Açılışa Özel Avantajdan Faydalanmak İstiyorum
                     </button>
                   </div>
                 </div>
@@ -348,6 +365,23 @@ footer a:hover { color: var(--bone); border-color: var(--bone); }
           </div>
         </div>
         <p class="launch-note">Destek gerekirse <a href="https://24abf093.sibforms.com/v2/serve/MUIFAJZhJLlwGuT2k5En25hlodHljr74QuMgTUPDoYMBg5wuAK__Ttup1jUa2S8bT9hVl1tkRwxb7hKW4gXKxRNotFjdi913qgNHmacQa8lGPy4eN27FpYeu7vvcPVF8zSu_OIktePNk7OcRHnc5sZeV9GLl-lIAV4uXAYW3a2Jq3GfRXvP7a-uiInUqfD5sGnaOvwjEQ7YQy_bOow==" target="_blank" rel="noopener">formu ayrı sekmede aç</a>.</p>
+        </details>
+        <details class="signup-method" name="launch-signup-method">
+          <summary>Telefon ile</summary>
+          <form class="phone-signup" method="post" action="https://24abf093.sibforms.com/serve/MUIFAHI4m46HRJpc8niYwVbXCL9ETZ6DU9iql6Z0EW0W8ZbVwnDfppq9dmnRdZdsRpAuNLcNt9I8RgrVUFKiJaCAavpAH4EdqCXh6yAItrZE4frEy9WnYZieNuZxz0Z_3T8Yhp31d436VQnStfkV-AhfDeHCVXnedRgTtDGjfc5N9BJlSJJDPYj6I5dblUGaGrIKGOTOrLrDmS-XWw==">
+            <label for="launch-phone">Cep telefonu numaran</label>
+            <div class="phone-field">
+              <span aria-hidden="true">+90</span>
+              <input id="launch-phone" name="SMS" type="tel" autocomplete="tel-national" inputmode="numeric" pattern="5[0-9]{9}" maxlength="10" required aria-describedby="launch-phone-help">
+            </div>
+            <p id="launch-phone-help">Başında 0 olmadan 10 haneli cep telefonu numaranı gir.</p>
+            <button type="submit">Açılışa Özel Avantajdan Faydalanmak İstiyorum</button>
+            <input type="hidden" name="SMS__COUNTRY_CODE" value="+90">
+            <input type="hidden" name="email_address_check" value="">
+            <input type="hidden" name="locale" value="en">
+            <input type="hidden" name="html_type" value="simple">
+          </form>
+        </details>
       </section>
     </div>
 
